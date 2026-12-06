@@ -21,8 +21,9 @@
   margin: auto;
   display: flex;
   justify-content:end;
-  width: 640px;
-  margin: 20px;
+  max-width: 640px;
+  margin-bottom: 20px;
+  margin-top: 20px;
 }
 
 .createbtn {
