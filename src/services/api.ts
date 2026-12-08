@@ -17,3 +17,7 @@ export const deleteTask = async (taskId: string) => {
   const res = await axios.delete<Task>(`/tasks/${taskId}`);
   return res.data;
 };
+export const upDateTask = async (task:Task) => {
+  const res = await axios.put<Task>(`/tasks/${task.id}`, task);
+  return res.data;
+};
