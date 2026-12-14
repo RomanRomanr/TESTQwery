@@ -2,12 +2,15 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Task } from "../type";
 import css from "./Task.module.css";
 import { deleteTask, upDateTask } from "../services/api";
+import { useState, type ChangeEvent } from "react";
+import { useDebouncedCallback } from "use-debounce";
 interface TaskListProps {
   tasks: Task[];
   // onToggle: (id: number) => void;
 }
 
 const TaskList = ({ tasks }: TaskListProps) => {
+  const [inputValue, setInpitValue] = useState('')
   const queryClient = useQueryClient();
   const mutation = useMutation({
     mutationFn: (id: string) => deleteTask(id),
@@ -26,8 +29,23 @@ const TaskList = ({ tasks }: TaskListProps) => {
     mutation.mutate(id)
   }
   
+  const handleChange = useDebouncedCallback(
+    // function
+    (e: ChangeEvent<HTMLInputElement, HTMLInputElement>) => {
+      console.log(e.target.value);
+      if (e.target.value.includes("!")) return;
+      setInpitValue(e.target.value);
+    },
+    // delay in ms
+    1000,
+  );
+  
+  
   return (
-    <ul className={css.list}>
+    <> 
+    
+      <ul className={css.list}>
+       <input  type="text" onChange={handleChange} defaultValue={inputValue}/> 
       {tasks.map((task) => {
         const isDeleting = mutation.isPending && mutation.variables === task.id;
         const isChecking = mutationCheck.isPending && mutationCheck.variables?.id === task.id;
@@ -60,6 +78,7 @@ const TaskList = ({ tasks }: TaskListProps) => {
         );
       })} 
     </ul>
+    </>
   );
 };
 
