@@ -7,27 +7,36 @@ import TaskList from "./TaskLIst/TaskList";
 import css from "./App.module.css";
 import { useState } from "react";
 import Modal from "./Modal/Modal";
+import InpiutEl from "./assets/inputEl/input";
+import { useDebouncedCallback } from "use-debounce";
 
 function App() {
   const [isOpen, setIsOpen] = useState(false);
-  const { data, isLoading } = useQuery({
-    queryKey: ["tasks"],
-    queryFn: getTask,
+  const [newValue, setNewValue] = useState('')
+  const { data, isLoading, isError, error } = useQuery({
+    queryKey: ["tasks", newValue],
+    queryFn: () => getTask(newValue),
   });
   const openModal = () => setIsOpen(true);
   const closeModal = () => setIsOpen(false);
-
+  const handleChangeValue = useDebouncedCallback( (newValue: string) => {
+setNewValue(newValue)
+  },
+    800
+  )
   return (
     <div className={css.container}>
       {isLoading && <strong> Loading...</strong>}
-      {!isLoading && data && (
-        <header className={css.header}>
-          <button className={css.createbtn} onClick={openModal}>
-            Create taske
-          </button>
-        </header>
-      )}
+      {isError && <strong> Nothing found</strong>}
+      <header className={css.header}>
+        <InpiutEl fnChange={handleChangeValue} />
+        <button className={css.createbtn} onClick={openModal}>
+          Create taske
+        </button>
+      </header>
+      {data && data.length === 0 && <strong> Nothing found</strong>}
       {data && !isLoading && <TaskList tasks={data} />}
+
       {isOpen && <Modal onClose={closeModal} />}
     </div>
   );
