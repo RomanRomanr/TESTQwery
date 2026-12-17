@@ -1,4 +1,5 @@
 import { type ChangeEvent } from "react";
+import css from "./input.module.css"
 interface InpiutElProps {
   fnChange: (e: string) => void;
   
@@ -9,7 +10,12 @@ const InpiutEl = ({ fnChange } : InpiutElProps) => {
             fnChange(e.target.value);
         };
   return (
-    <input type="text" onChange={handleChange} />
+    <input
+      className={css.inputApp}
+      type="text"
+      placeholder="Search tasks..."
+      onChange={handleChange}
+    />
   );
 };
 

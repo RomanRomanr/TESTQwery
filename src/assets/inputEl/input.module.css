@@ -1,0 +1,29 @@
+.inputApp {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1;
+  color: #111827;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.inputApp::placeholder {
+  color: #9ca3af;
+}
+
+.inputApp:hover {
+  border-color: #a5b4fc;
+}
+
+.inputApp:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px #c7d2fe;
+}
