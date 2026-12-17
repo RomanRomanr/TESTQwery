@@ -13,7 +13,7 @@ import { useDebouncedCallback } from "use-debounce";
 function App() {
   const [isOpen, setIsOpen] = useState(false);
   const [newValue, setNewValue] = useState('')
-  const { data, isLoading, isError, error } = useQuery({
+  const { data, isLoading, isError,} = useQuery({
     queryKey: ["tasks", newValue],
     queryFn: () => getTask(newValue),
   });
